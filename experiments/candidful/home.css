@@ -1,0 +1,133 @@
+@font-face {
+  font-family: Inter;
+  src: url('../../assets/inter-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+.quiet-meridian {
+  --sky: url('../../assets/quiet-meridian.webp');
+  --night: #091b29;
+  --focus: 50% 100%;
+  --focus-color: #c2ff77;
+}
+
+.solar-wind {
+  --sky: url('../../assets/solar-wind.webp');
+  --night: #191637;
+  --focus: 89% 50%;
+  --focus-color: #ffe478;
+}
+
+.moonshower {
+  --sky: url('../../assets/moonshower.webp');
+  --night: #28152d;
+  --focus: 8% 40%;
+  --focus-color: #ffc7d8;
+}
+
+* { box-sizing: border-box; }
+body, p, dl, dd { margin: 0; }
+
+body {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 84px 36px;
+  background: var(--night);
+  color: #f2f5fc;
+  font: 400 15px/24px Inter, system-ui, sans-serif;
+  letter-spacing: -0.13px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body:not(.quiet-meridian)::before { content: ''; }
+body::before, .meridian-sky {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  --sky-position: 50% 65%;
+  background: var(--sky) var(--sky-position) / cover no-repeat;
+}
+
+.meridian-sky video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--sky-position);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meridian-sky video { display: none; }
+}
+
+a { color: inherit; text-decoration: none; }
+a:hover { color: white; }
+a:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 4px; }
+
+header, .brand, nav {
+  display: flex;
+  align-items: center;
+}
+
+header {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 84px;
+  justify-content: space-between;
+  padding-inline: clamp(24px, 3.542vw, 68px);
+  color: #b7c3d6;
+  font-size: 14px;
+  line-height: 17px;
+}
+
+.brand { gap: 12px; white-space: nowrap; }
+.brand img { border-radius: 12px; }
+.brand strong { display: block; font-weight: 600; color: #f2f5fc; }
+nav { gap: 22px; }
+nav a { display: flex; align-items: center; height: 34px; }
+nav [aria-current] {
+  font-weight: 500;
+  color: #f2f5fc;
+  padding-top: 2px;
+  border-bottom: 2px solid #76c5bf;
+}
+
+/* The 496 × 211 block is centered on the whole artboard, including the header. */
+main { width: 496px; max-width: 100%; margin: auto; }
+p + p { margin-top: 12px; }
+dl { display: flex; gap: 24px; margin-top: 24px; }
+dl > div { flex: 1; }
+dt { font-size: 13px; line-height: 20px; color: #b7c3d6; white-space: nowrap; }
+dd { display: flex; align-items: center; height: 26px; margin-top: 9px; }
+.games { gap: 8px; }
+.games img { border-radius: 6px; }
+.email {
+  white-space: nowrap;
+  line-height: 18px;
+  padding-top: 2px;
+  border-bottom: 2px dotted #a9b6d1;
+}
+.email:hover { border-bottom-style: solid; }
+
+/* Keep the bright parts below the copy when a center crop would lose the subject. */
+@media (max-width: 960px), (max-aspect-ratio: 4/3) {
+  body { --art-height: clamp(200px, 36svh, 72vw); padding-bottom: var(--art-height); }
+  body::before, .meridian-sky {
+    top: auto;
+    height: var(--art-height);
+    --sky-position: var(--focus);
+    mask-image: linear-gradient(transparent, black 28%);
+  }
+}
+
+@media (max-width: 560px) {
+  body { padding-top: 124px; }
+  header { flex-direction: column; justify-content: center; height: 104px; gap: 6px; }
+  nav { gap: 26px; }
+  dl { flex-wrap: wrap; gap: 16px; }
+}
